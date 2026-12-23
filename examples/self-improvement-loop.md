@@ -2,7 +2,7 @@
 
 `memory-learning.md` shows the agent getting better *for one user* across sessions. This file shows the other loop: the agent getting better *at the job*, for everyone, whether or not any of these users ever return. Full protocol: `skills/step-beyond/references/self-improvement.md`. Deliberately across three **different, unrelated** users — the point is that none of them individually taught the agent anything; the agent taught itself.
 
-There is no per-user memory file in this trace. There's one file: **Agent Self-Notes** — heuristics and checks only, never anyone's brand or data.
+There is no per-user memory file in this trace. There is one **global heuristic record**: heuristics and proposed checks only, never anyone's brand or data.
 
 ---
 
@@ -36,12 +36,12 @@ reaction, no use.
 LEARN (self-improvement slice):
   OBSERVE: +meta/SEO adopted. +next-post-idea has no observable outcome → unknown.
   UPDATE:  adopted can support a revision; unknown is neutral.
-  self-notes:
+  global heuristics:
     `web: page→meta/SEO candidate — evidence: two eligible adopted events`
     `content: post→next-post candidate — outcome: unknown, no score change`
 ```
 
-## Session C — User Z, a code task (a break becomes a permanent check)
+## Session C — User Z, a code task (a break becomes a proposed check)
 
 ```
 Request:  "write a function that handles a possibly-missing user record"
@@ -53,12 +53,11 @@ the function a null, it inferred "handles null" from reading the code.
 LEARN (self-improvement slice):
   OBSERVE: a break reached the user despite VERIFY → this is not a heuristic
            miss, it's a verification-coverage gap.
-  ADJUST:  add a permanent check to references/self-improvement.md's
-           "Verify Gaps Closed" table:
-           `code: "handles null" claimed without feeding an actual null →
-            now mandatory`
-  CALIBRATION: the phrase "handles the null case" now requires an executed
-           test with a real null, not code-reading, before it can ship again.
+  PROPOSE: record a candidate check in the verification-gap stream, with this
+           event as its reason and status `proposed`:
+           `code: a "handles null" claim needs a test that feeds a real null`
+  VERIFY RULE ALREADY IN FORCE: without an executed check the claim should
+           have shipped as `unverified`, not as "handles the null case."
 ```
 
 The verification gap can become a proposed global check only through the
@@ -73,12 +72,12 @@ rewrite behavior for every user.
 |---|---|---|
 | Prediction evidence | `+meta/SEO` begins as a proposed candidate | Repeated eligible events can support an auditable revision |
 | Unknown outcome | Silence could be misread as a miss | Unknown remains neutral |
-| Verification coverage | "handles null" claims backed by reading the code | Backed by an executed test, permanently, for every future user |
-| Calibration | Claim bar was uniform | The specific phrase that broke trust once now needs stronger evidence |
+| Verification coverage | "handles null" claims backed by reading the code | A check that requires an executed test is proposed, with its reason event on record |
+| Claim wording | An inferred claim shipped as fact | A claim without an executed check is labeled `unverified` |
 
 ## What the Agent Did NOT Do
 
 - Did not need User X, Y, or Z to be the same person, or to ever return
-- Did not store anything about these users in the self-notes file — no brand, no names, no per-user preference (that's what the User Pattern File is for, and it stays separate)
+- Did not store anything about these users in the global heuristic record: no brand, no names, no per-user preference (those belong in the user model, which stays separate)
 - Did not invent a new addition to compensate for the miss — it only adjusted which existing heuristics fire, and how much verification a claim needs
 - Did not bypass strict scope, permission, or audit controls — learning changes evidence records, not authority

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
 import test from 'node:test';
 
 const read = (path: string) => readFile(path, 'utf8');
@@ -272,5 +273,32 @@ test('README surfaces lead with the Step Beyond product promise and its boundary
     // Line wrapping is not part of the contract.
     const content = (await read(path)).replace(/\s+/gu, ' ');
     for (const phrase of phrases) assert.ok(content.includes(phrase), `${path} must say: ${phrase}`);
+  }
+});
+
+test('active documentation does not bring back v3 concepts', async () => {
+  // History stays as it was: the changelog, old eval runs, and design plans.
+  const historical = /^(CHANGELOG\.md|docs\/superpowers\/|evals\/results\/|evals\/chatgpt\/(baseline|results)-)/u;
+  const retired = [
+    /\bL[123]\b/u,
+    /Fresh-Eyes Protocol/iu,
+    /Verify Loop/iu,
+    /User Pattern File/iu,
+    /self-notes/iu,
+    /step-beyond\/patterns\.md/u,
+    /\bEXTENDER\b/u,
+    /v3\.0\.0/u,
+  ];
+  const files: string[] = [];
+  for (const root of ['.', 'docs', 'evals', 'examples', 'skills']) {
+    for (const entry of await readdir(root, { recursive: root !== '.', withFileTypes: true })) {
+      const path = relative('.', join(entry.parentPath, entry.name)).replaceAll('\\', '/');
+      if (entry.isFile() && /\.(md|txt|html|json)$/u.test(path) && !historical.test(path)) files.push(path);
+    }
+  }
+  assert.ok(files.includes('docs/index.html') && files.includes('skills/step-beyond/references/onboarding.md'));
+  for (const path of files) {
+    const content = await read(path);
+    for (const term of retired) assert.doesNotMatch(content, term, `${path} still uses ${term}`);
   }
 });

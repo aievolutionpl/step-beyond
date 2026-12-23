@@ -11,8 +11,8 @@ Agent: [writes a single post]
 User: "Write a post about AI automation for my Facebook group"
 
 Agent (internal):
-  CONTEXT: attributable user-model trajectory: "post → carousel → reels-script"
-          2×). Watching: this user's last 2 posts both closed with a
+  CONTEXT: trajectory in the user model: post → carousel → reels script (seen 2×).
+          Observed: this user's last 2 posts both closed with a
           "part 2" tease, and both got comments asking for the follow-up.
   INTENT:  produce a concrete Facebook post that fits the observed series.
   DECIDE:  draft locally; do not publish. Treat next-post work as optional.

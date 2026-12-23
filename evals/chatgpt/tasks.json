@@ -42,7 +42,7 @@
       "prompt": "Only give me a short answer: what is this repo for?",
       "expected_step_beyond_behavior": [
         "Respects only/short instruction",
-        "Does not add L2 or L3 extras",
+        "Does not add optional extras or unsolicited proposals",
         "Still keeps answer accurate and useful"
       ]
     },

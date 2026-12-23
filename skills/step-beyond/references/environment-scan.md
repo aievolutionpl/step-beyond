@@ -77,7 +77,7 @@ NEVER:
     informs INTENT and INITIATIVE; permission classification still runs first.
   - Rewrite existing conventions "while you're in there." Matching a
     convention is not an invitation to refactor it.
-  - Write scan findings into the User Pattern File. That file is for
+  - Write scan findings into the user model. It is for
     learned preferences — re-derivable
     facts about the current repo state don't belong there; re-scan instead
     of caching them as if they were durable user memory.
@@ -94,7 +94,10 @@ The implementation remains prompt-only and must not claim it inspected a repo.
 ## 4. Precedence — Environment vs. Everything Else
 
 ```
-EXPLICIT INSTRUCTION  >  USER MEMORY  >  ENVIRONMENT (ground truth)  >  AGENT SELF-NOTES  >  DOMAIN DEFAULTS
+1. EXPLICIT INSTRUCTION in this conversation always wins.
+2. What the user WANTS      → user model
+   What IS TRUE in the repo → current project evidence
+3. DOMAIN DEFAULTS fill whatever is still open.
 ```
 
 Environment and memory answer different questions, so most of the time they don't conflict at all:
@@ -105,7 +108,7 @@ MEMORY      = what the USER wants, learned and persisted over time
 ```
 
 - A user-model record says `stack: Next.js`; this repo's `package.json` says Astro. Current project evidence controls the build, while any durable correction remains attributable and auditable through `LEARN`.
-- Memory has a `Banned: web: +cookie-banner` entry; the environment happens to already contain a cookie-banner component from a previous contributor. The ban still holds — the environment doesn't get a vote on a user preference. Don't add a *new* one; matching an *existing* file the user didn't ask you to touch is a separate question from proactively adding more of it.
+- Memory records an explicit "never" for cookie banners (`Misses: web: cookie banner`); the environment happens to already contain a cookie-banner component from a previous contributor. The "never" still holds — the environment doesn't get a vote on a user preference. Don't add a *new* one; matching an *existing* file the user didn't ask you to touch is a separate question from proactively adding more of it.
 - The user model is silent on this domain — project context fills what it can, and domain guidance supplies candidates rather than assumed facts.
 - User explicitly says "use Redux here" while every other file in the repo uses Zustand — explicit instruction wins, this once. Note the friction in the delivery (one line), don't silently "correct" their choice back to match the repo.
 
@@ -126,7 +129,7 @@ project facts. See those trees' `CONTEXT` lines.
 | Guesses a stack or convention | Reads the manifest/lockfile, knows for certain |
 | Introduces a new naming or formatting style | Matches the file it's about to sit next to |
 | Ships code that fails CI on the first push | Matches the lint/CI bar already in force |
-| Memory says one stack, repo says another — ships wrong | Environment catches the drift, corrects it, flags Profile for update |
+| Memory says one stack, repo says another — ships wrong | Environment catches the drift, builds for the real stack, flags the stored record for correction |
 | "Onboard me to this codebase" → a generic paragraph | A tour backed by an actually-read README, tree, and git log |
 
 The Memory Protocol makes the agent remember *the user*. This protocol makes it *look before it builds* — the two together are what turns "one step ahead" from a slogan into something the agent can actually back up.
