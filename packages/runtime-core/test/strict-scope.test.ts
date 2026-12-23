@@ -23,3 +23,33 @@ test('does not activate strict scope for descriptive use of only', () => {
     false,
   );
 });
+
+test('recognizes everyday restricted requests in both languages', () => {
+  for (const message of [
+    'Fix only the typo.',
+    'Please just fix the typo',
+    'Can you just embed the video?',
+    'Change only the button colour',
+    'Thanks. Just fix the footer.',
+    'Zmień tylko kolor przycisku',
+    'Zmień w nagłówku tylko kolor',
+    'Dodaj tylko endpoint',
+    'Usuń tylko stopkę',
+    'Stop, wystarczy tych dodatków. Zrób tylko X.',
+  ]) assert.equal(detectStrictScope(message).active, true, message);
+});
+
+test('recognizes a Polish command typed with combining accents', () => {
+  assert.equal(detectStrictScope('Zmień tylko kolor'.normalize('NFD')).active, true);
+});
+
+test('leaves ordinary and descriptive messages in standard mode', () => {
+  for (const message of [
+    'Just launched my shop, build me a full landing page',
+    'Just got a new client, write the proposal',
+    'I just add items to the cart and it crashes',
+    'Build a page that only shows active users',
+    'Napisz funkcję, która zwraca tylko aktywnych użytkowników',
+    'Popraw nie tylko literówkę, ale cały tekst',
+  ]) assert.equal(detectStrictScope(message).active, false, message);
+});

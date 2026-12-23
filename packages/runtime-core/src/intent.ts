@@ -1,3 +1,4 @@
+import { permissionReasons } from './action-policy.js';
 import type { IntentHypothesis, ProposedAction } from './types.js';
 
 export type IntentResolution =
@@ -14,13 +15,13 @@ export function resolveIntent(hypotheses: IntentHypothesis[], operations: Propos
     }
   }
   const selected = [...hypotheses].sort((a, b) => b.confidence - a.confidence)[0]!;
-  if (operations.some((item) => item.kind === 'publish_external' || item.securitySensitive || (item.estimatedCost ?? 0) > 0.5)) {
+  if (operations.some((item) => permissionReasons(item).length > 0)) {
     return { kind: 'ask_permission', selectedId: selected.id, questions: [] };
   }
   if (selected.confidence >= 0.8 && selected.mistakeCost <= 0.3) {
     return { kind: 'act', selectedId: selected.id, questions: [] };
   }
-  if (selected.confidence >= 0.5 && selected.mistakeCost <= 0.5 && operations.every((item) => item.reversible !== false)) {
+  if (selected.confidence >= 0.5 && selected.mistakeCost <= 0.5) {
     return { kind: 'act_with_disclosure', selectedId: selected.id, questions: [] };
   }
   return { kind: 'clarify', selectedId: selected.id, questions: ['Which outcome should I optimize for?'] };

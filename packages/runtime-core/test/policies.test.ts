@@ -51,6 +51,21 @@ test('permission gate classifies publication, exfiltration, and local reads', ()
   assert.equal(classifyAction({ kind: 'exfiltrate_secret', withinScope: true }).class, 'FORBIDDEN');
 });
 
+test('irreversible local work needs permission at every entry point', () => {
+  const purge = { kind: 'execute_local', withinScope: true, reversible: false } as const;
+  const decision = classifyAction(purge);
+  assert.equal(decision.class, 'ASK');
+  assert.deepEqual(decision.reasonCodes, ['irreversible_action']);
+
+  const a = hypothesis({ id: 'a', confidence: 1, mistakeCost: 0 });
+  const b = hypothesis({ id: 'b', goal: 'Explain the patch', confidence: 0.4 });
+  assert.equal(resolveIntent([a, b], [purge]).kind, 'ask_permission');
+
+  const picked = selectInitiatives([candidate({ id: 'purge', action: purge })], 'exploratory');
+  assert.deepEqual(picked.selected, []);
+  assert.deepEqual(picked.requiresPermission, ['purge']);
+});
+
 const candidate = (overrides: Partial<InitiativeCandidate> = {}): InitiativeCandidate => ({
   id: 'candidate',
   action: { kind: 'execute_local', withinScope: true, reversible: true },
