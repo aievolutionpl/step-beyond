@@ -15,6 +15,18 @@
   compound statement under one quote, a decision already made, `approved: true`
   in model output, sources changing during analysis, and a reworded matter.
 
+### Fixed
+- Strict scope now recognizes `Fix only…`, `Please just…`, `Zmień tylko…`, and
+  `Dodaj tylko…`, and no longer triggers on `Just launched my shop…`.
+- `classifyAction` and `resolveIntent` require permission for any action marked
+  irreversible, as `SPEC.md` section 5 already said.
+- `eval:runtime` runs cases through the real runtime instead of comparing
+  recorded answers with themselves, and exits with an error on failure. The
+  recorded baseline, current, prompt-only, and ablation arms are removed.
+- `install.sh --always-on` leaves a file untouched when a block marker is
+  missing (it used to delete everything below the start marker) and saves a
+  `.step-beyond.bak` copy before changing an existing file.
+
 ### Verification limits
 - The checks are structural. Whether a quote semantically covers its claim is
   not checked and is listed as unchecked on every verification record.
