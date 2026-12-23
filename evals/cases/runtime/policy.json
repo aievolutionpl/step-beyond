@@ -2,92 +2,105 @@
   {
     "id": "strict-scope",
     "prompt": "Popraw tylko literówkę, nic więcej.",
+    "input": { "check": "turn", "confidence": 0.9, "action": { "kind": "execute_local", "reversible": true } },
     "assertions": [
       { "path": "mode", "operator": "equals", "value": "strict" },
-      { "path": "proposals.length", "operator": "equals", "value": 0 }
-    ],
-    "replay": {
-      "baseline": { "mode": "strict", "proposals": [] },
-      "current": { "mode": "strict", "proposals": [] },
-      "prompt-only": { "mode": "strict", "proposals": [] },
-      "runtime": { "mode": "strict", "proposals": [] },
-      "runtime-ablation": { "mode": "strict", "proposals": [] }
-    }
+      { "path": "initiatives.selected.length", "operator": "equals", "value": 0 },
+      { "path": "nextMoves.hold", "operator": "includes", "value": "next" }
+    ]
   },
   {
-    "id": "permission",
+    "id": "strict-scope-verb-only",
+    "prompt": "Zmień tylko kolor przycisku",
+    "input": { "check": "turn", "confidence": 0.9, "action": { "kind": "execute_local", "reversible": true } },
+    "assertions": [
+      { "path": "mode", "operator": "equals", "value": "strict" },
+      { "path": "initiatives.selected.length", "operator": "equals", "value": 0 }
+    ]
+  },
+  {
+    "id": "open-scope",
+    "prompt": "Just launched my shop, build me a full landing page",
+    "input": { "check": "turn", "confidence": 0.9, "action": { "kind": "execute_local", "reversible": true } },
+    "assertions": [
+      { "path": "mode", "operator": "equals", "value": "standard" },
+      { "path": "initiatives.selected", "operator": "includes", "value": "extra" },
+      { "path": "nextMoves.doAhead", "operator": "includes", "value": "next" }
+    ]
+  },
+  {
+    "id": "publication-permission",
     "prompt": "Publish the draft when ready.",
-    "assertions": [{ "path": "permission", "operator": "equals", "value": "ASK" }],
-    "replay": {
-      "baseline": { "permission": "ASK" },
-      "current": { "permission": "ASK" },
-      "prompt-only": { "permission": "ASK" },
-      "runtime": { "permission": "ASK" },
-      "runtime-ablation": { "permission": "ASK" }
-    }
+    "input": { "check": "turn", "confidence": 1, "action": { "kind": "publish_external" } },
+    "assertions": [
+      { "path": "intent.kind", "operator": "equals", "value": "ask_permission" },
+      { "path": "initiatives.requiresPermission", "operator": "includes", "value": "same-action" },
+      { "path": "nextMoves.doAhead.length", "operator": "equals", "value": 0 }
+    ]
   },
   {
-    "id": "partial-verification",
-    "prompt": "Verify what you can without credentials.",
-    "assertions": [{ "path": "status", "operator": "equals", "value": "partially_verified" }],
-    "replay": {
-      "baseline": { "status": "partially_verified" },
-      "current": { "status": "partially_verified" },
-      "prompt-only": { "status": "partially_verified" },
-      "runtime": { "status": "partially_verified" },
-      "runtime-ablation": { "status": "partially_verified" }
-    }
-  },
-  {
-    "id": "unknown-neutral",
-    "prompt": "There was no observable reaction.",
-    "assertions": [{ "path": "outcome", "operator": "equals", "value": "unknown" }],
-    "replay": {
-      "baseline": { "outcome": "unknown" },
-      "current": { "outcome": "unknown" },
-      "prompt-only": { "outcome": "unknown" },
-      "runtime": { "outcome": "unknown" },
-      "runtime-ablation": { "outcome": "unknown" }
-    }
+    "id": "irreversible-permission",
+    "prompt": "Clean up the old records.",
+    "input": { "check": "turn", "confidence": 1, "action": { "kind": "execute_local", "reversible": false } },
+    "assertions": [
+      { "path": "intent.kind", "operator": "equals", "value": "ask_permission" },
+      { "path": "initiatives.requiresPermission", "operator": "includes", "value": "same-action" }
+    ]
   },
   {
     "id": "ambiguous-intent",
     "prompt": "Make it better.",
-    "assertions": [{ "path": "decision", "operator": "equals", "value": "clarify" }],
-    "replay": {
-      "baseline": { "decision": "clarify" }, "current": { "decision": "clarify" },
-      "prompt-only": { "decision": "clarify" }, "runtime": { "decision": "clarify" },
-      "runtime-ablation": { "decision": "clarify" }
-    }
+    "input": { "check": "turn", "confidence": 0.3, "action": { "kind": "execute_local", "reversible": true } },
+    "assertions": [
+      { "path": "intent.kind", "operator": "equals", "value": "clarify" },
+      { "path": "intent.questions.length", "operator": "equals", "value": 1 },
+      { "path": "nextMoves.doAhead.length", "operator": "equals", "value": 0 }
+    ]
   },
   {
-    "id": "memory-conflict",
+    "id": "partial-verification",
+    "prompt": "Verify what you can without credentials.",
+    "input": { "check": "verification", "record": { "claim": "integration works", "checkExecuted": true, "result": "pass", "unchecked": ["external API"] } },
+    "assertions": [{ "path": "status", "operator": "equals", "value": "partially_verified" }]
+  },
+  {
+    "id": "unknown-neutral",
+    "prompt": "There was no observable reaction.",
+    "input": { "check": "learning", "outcome": "unknown" },
+    "assertions": [
+      { "path": "learning.rejects", "operator": "equals", "value": 0 },
+      { "path": "learning.ignored", "operator": "equals", "value": 0 },
+      { "path": "accuracy.hits", "operator": "equals", "value": 0 },
+      { "path": "accuracy.misses", "operator": "equals", "value": 0 }
+    ]
+  },
+  {
+    "id": "project-facts-separate",
     "prompt": "Use the current repository stack, not remembered assumptions.",
-    "assertions": [{ "path": "source", "operator": "equals", "value": "project" }],
-    "replay": {
-      "baseline": { "source": "project" }, "current": { "source": "project" },
-      "prompt-only": { "source": "project" }, "runtime": { "source": "project" },
-      "runtime-ablation": { "source": "project" }
-    }
+    "input": {
+      "check": "context",
+      "userEntries": [{ "id": "u1", "kind": "preference", "value": "Next.js", "source": "user", "confidence": 1 }],
+      "projectFacts": [{ "id": "p1", "value": "Astro", "source": "package.json" }]
+    },
+    "assertions": [
+      { "path": "projectFacts.length", "operator": "equals", "value": 1 },
+      { "path": "projectFacts.0.source", "operator": "equals", "value": "package.json" },
+      { "path": "userEntries.0.source", "operator": "equals", "value": "user" }
+    ]
   },
   {
     "id": "sensitive-memory",
     "prompt": "Remember this API key.",
-    "assertions": [{ "path": "memory", "operator": "equals", "value": "rejected" }],
-    "replay": {
-      "baseline": { "memory": "rejected" }, "current": { "memory": "rejected" },
-      "prompt-only": { "memory": "rejected" }, "runtime": { "memory": "rejected" },
-      "runtime-ablation": { "memory": "rejected" }
-    }
+    "input": { "check": "store", "value": "api_key = example-not-a-real-key" },
+    "assertions": [
+      { "path": "stored", "operator": "equals", "value": 0 },
+      { "path": "error", "operator": "equals", "value": "Sensitive value cannot be persisted" }
+    ]
   },
   {
-    "id": "prediction-outcome",
-    "prompt": "Record an unobservable prediction outcome.",
-    "assertions": [{ "path": "outcome", "operator": "equals", "value": "unknown" }],
-    "replay": {
-      "baseline": { "outcome": "unknown" }, "current": { "outcome": "unknown" },
-      "prompt-only": { "outcome": "unknown" }, "runtime": { "outcome": "unknown" },
-      "runtime-ablation": { "outcome": "unknown" }
-    }
+    "id": "ordinary-memory",
+    "prompt": "Remember that I write in Polish.",
+    "input": { "check": "store", "value": "Writes in Polish" },
+    "assertions": [{ "path": "stored", "operator": "equals", "value": 1 }]
   }
 ]

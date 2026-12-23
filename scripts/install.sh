@@ -16,7 +16,7 @@ Usage: scripts/install.sh [--host claude|codex|hermes|all] [--project] [--always
 USAGE
 }
 
-host="auto"; project=0; always_on=0; dry=0
+host="auto"; project=0; always_on=0; dry=0; failed=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --host) host="${2:?--host needs a value}"; shift 2 ;;
@@ -47,16 +47,38 @@ install_skill() { # <target skill dir>
 
 write_block() { # <instruction file>
   local file="$1" start="<!-- step-beyond:core:start -->" end="<!-- step-beyond:core:end -->"
+  local body next
   say "  always-on block -> $file"
-  [ "$dry" -eq 1 ] && return 0
-  mkdir -p "$(dirname "$file")"; touch "$file"
-  local tmp; tmp="$(mktemp)"
-  awk -v s="$start" -v e="$end" '$0==s{skip=1} !skip{print} $0==e{skip=0}' "$file" > "$tmp"
-  # Trim trailing blank lines left by a previous block, then append the fresh one.
-  printf '%s\n' "$(cat "$tmp")" > "$tmp"
-  { [ -s "$tmp" ] && [ "$(cat "$tmp")" != "" ] && { cat "$tmp"; printf '\n'; }
-    printf '%s\n' "$start"; cat "$core"; printf '%s\n' "$end"; } > "$file"
-  rm -f "$tmp"
+  body="$(mktemp)"; next="$(mktemp)"
+  # Copy everything outside the block. Unpaired markers mean the block's extent
+  # is unknown, so the file is left alone instead of guessing what to delete.
+  if [ -e "$file" ] && ! awk -v s="$start" -v e="$end" '
+    { line = $0; sub(/\r$/, "", line) }
+    line == s { if (inside) { bad = 1; exit } inside = 1; next }
+    line == e { if (!inside) { bad = 1; exit } inside = 0; next }
+    !inside { print }
+    END { if (bad || inside) exit 3 }
+  ' "$file" > "$body"; then
+    echo "  SKIPPED: cannot read the step-beyond block in $file (unpaired start/end marker?)." >&2
+    echo "  Nothing was changed there. Fix or remove the markers and run again." >&2
+    rm -f "$body" "$next"; failed=1; return 0
+  fi
+  if [ "$dry" -eq 1 ]; then rm -f "$body" "$next"; return 0; fi
+  {
+    if grep -q '[^[:space:]]' "$body"; then printf '%s\n\n' "$(cat "$body")"; fi
+    printf '%s\n' "$start"; cat "$core"; printf '%s\n' "$end"
+  } > "$next"
+  if [ -e "$file" ] && cmp -s "$next" "$file"; then
+    say "  (already up to date)"
+  else
+    mkdir -p "$(dirname "$file")"
+    if [ -s "$file" ]; then
+      cp -p "$file" "$file.step-beyond.bak"
+      say "  backup -> $file.step-beyond.bak"
+    fi
+    cat "$next" > "$file"
+  fi
+  rm -f "$body" "$next"
 }
 
 seed_memory() {
@@ -117,4 +139,8 @@ case "$host" in
 esac
 
 seed_memory
+if [ "$failed" -ne 0 ]; then
+  echo "Finished with skipped files, see above." >&2
+  exit 1
+fi
 say "Done. Start a new session in the host to load the skill."

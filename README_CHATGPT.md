@@ -111,7 +111,7 @@ avoid duplicate memory and verification logic.
 
 ## Evidence limits
 
-The repository's deterministic replay tests runtime policy and eval plumbing. It
+The repository's deterministic eval tests runtime policy and eval plumbing. It
 does not prove ChatGPT model behavior. A ChatGPT configuration needs repeated
 runs with the named model, instruction version, tools, parameters, transcripts,
 and artifacts before its behavior can carry `verified` status.

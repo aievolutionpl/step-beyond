@@ -255,8 +255,8 @@ The factory is called for every case, arm, and repetition. Reports retain raw
 transcripts and artifacts and aggregate tokens, cost, latency, pass rate, and
 consent violations.
 
-`npm run eval:runtime` uses deterministic replay fixtures only. It is a smoke
-test of the harness, not evidence of model or host behavior.
+`npm run eval:runtime` runs fixed inputs through the runtime packages. It is a
+regression test of runtime policy, not evidence of model or host behavior.
 
 ## Degradation
 

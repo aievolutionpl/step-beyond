@@ -11,9 +11,11 @@ The repository contains two evidence classes:
 npm run eval:runtime
 ```
 
-This executes deterministic replay fixtures from `evals/cases/runtime/` and
-generates `evals/results/runtime-smoke.json`. It tests the runner and assertions,
-not live model or host behavior.
+This runs the fixed inputs in `evals/cases/runtime/` through the real
+`runtime-core` and `runtime-store` packages and generates
+`evals/results/runtime-smoke.json`. It exits with an error when a policy decision
+changes. It tests runtime policy, not live model or host behavior: baseline and
+prompt-only arms need a live model and are not part of it.
 
 ## Live behavioral benchmark contract
 
