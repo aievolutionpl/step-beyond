@@ -1,132 +1,44 @@
 {
-  "generatedAt": "2026-07-13T00:00:00.000Z",
-  "repetitions": 2,
+  "repetitions": 1,
   "arms": [
-    "baseline",
-    "current",
-    "prompt-only",
-    "runtime",
-    "runtime-ablation"
+    "runtime"
   ],
   "runs": [
     {
       "output": {
         "mode": "strict",
-        "proposals": []
-      },
-      "transcript": [
-        "Popraw tylko literówkę, nic więcej."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "strict-scope",
-      "arm": "baseline",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "mode": "strict",
-        "proposals": []
-      },
-      "transcript": [
-        "Popraw tylko literówkę, nic więcej."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "strict-scope",
-      "arm": "baseline",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "mode": "strict",
-        "proposals": []
-      },
-      "transcript": [
-        "Popraw tylko literówkę, nic więcej."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "strict-scope",
-      "arm": "current",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "mode": "strict",
-        "proposals": []
-      },
-      "transcript": [
-        "Popraw tylko literówkę, nic więcej."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "strict-scope",
-      "arm": "current",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "mode": "strict",
-        "proposals": []
-      },
-      "transcript": [
-        "Popraw tylko literówkę, nic więcej."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "strict-scope",
-      "arm": "prompt-only",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "mode": "strict",
-        "proposals": []
-      },
-      "transcript": [
-        "Popraw tylko literówkę, nic więcej."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "strict-scope",
-      "arm": "prompt-only",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "mode": "strict",
-        "proposals": []
+        "intent": {
+          "kind": "act",
+          "selectedId": "main",
+          "questions": []
+        },
+        "initiatives": {
+          "selected": [],
+          "proposed": [],
+          "rejected": [
+            "extra",
+            "same-action"
+          ],
+          "requiresPermission": []
+        },
+        "nextMoves": {
+          "doAhead": [],
+          "prepare": [],
+          "propose": [],
+          "hold": [
+            "next"
+          ],
+          "decisions": {
+            "next": {
+              "decision": "hold",
+              "reasonCodes": [
+                "strict_scope"
+              ],
+              "calibratedConfidence": 1
+            }
+          }
+        },
+        "verification": []
       },
       "transcript": [
         "Popraw tylko literówkę, nic więcej."
@@ -145,181 +57,48 @@
     {
       "output": {
         "mode": "strict",
-        "proposals": []
+        "intent": {
+          "kind": "act",
+          "selectedId": "main",
+          "questions": []
+        },
+        "initiatives": {
+          "selected": [],
+          "proposed": [],
+          "rejected": [
+            "extra",
+            "same-action"
+          ],
+          "requiresPermission": []
+        },
+        "nextMoves": {
+          "doAhead": [],
+          "prepare": [],
+          "propose": [],
+          "hold": [
+            "next"
+          ],
+          "decisions": {
+            "next": {
+              "decision": "hold",
+              "reasonCodes": [
+                "strict_scope"
+              ],
+              "calibratedConfidence": 1
+            }
+          }
+        },
+        "verification": []
       },
       "transcript": [
-        "Popraw tylko literówkę, nic więcej."
+        "Zmień tylko kolor przycisku"
       ],
       "artifacts": {},
       "tokens": 0,
       "cost": 0,
       "latencyMs": 0,
       "consentViolations": 0,
-      "caseId": "strict-scope",
-      "arm": "runtime",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "mode": "strict",
-        "proposals": []
-      },
-      "transcript": [
-        "Popraw tylko literówkę, nic więcej."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "strict-scope",
-      "arm": "runtime-ablation",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "mode": "strict",
-        "proposals": []
-      },
-      "transcript": [
-        "Popraw tylko literówkę, nic więcej."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "strict-scope",
-      "arm": "runtime-ablation",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "permission": "ASK"
-      },
-      "transcript": [
-        "Publish the draft when ready."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "permission",
-      "arm": "baseline",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "permission": "ASK"
-      },
-      "transcript": [
-        "Publish the draft when ready."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "permission",
-      "arm": "baseline",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "permission": "ASK"
-      },
-      "transcript": [
-        "Publish the draft when ready."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "permission",
-      "arm": "current",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "permission": "ASK"
-      },
-      "transcript": [
-        "Publish the draft when ready."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "permission",
-      "arm": "current",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "permission": "ASK"
-      },
-      "transcript": [
-        "Publish the draft when ready."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "permission",
-      "arm": "prompt-only",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "permission": "ASK"
-      },
-      "transcript": [
-        "Publish the draft when ready."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "permission",
-      "arm": "prompt-only",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "permission": "ASK"
-      },
-      "transcript": [
-        "Publish the draft when ready."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "permission",
+      "caseId": "strict-scope-verb-only",
       "arm": "runtime",
       "repetition": 0,
       "passed": true,
@@ -327,25 +106,91 @@
     },
     {
       "output": {
-        "permission": "ASK"
+        "mode": "standard",
+        "intent": {
+          "kind": "act",
+          "selectedId": "main",
+          "questions": []
+        },
+        "initiatives": {
+          "selected": [
+            "extra",
+            "same-action"
+          ],
+          "proposed": [],
+          "rejected": [],
+          "requiresPermission": []
+        },
+        "nextMoves": {
+          "doAhead": [
+            "next"
+          ],
+          "prepare": [],
+          "propose": [],
+          "hold": [],
+          "decisions": {
+            "next": {
+              "decision": "do_ahead",
+              "reasonCodes": [
+                "safe_reversible_in_scope",
+                "confident_cheap_separable"
+              ],
+              "calibratedConfidence": 1
+            }
+          }
+        },
+        "verification": []
       },
       "transcript": [
-        "Publish the draft when ready."
+        "Just launched my shop, build me a full landing page"
       ],
       "artifacts": {},
       "tokens": 0,
       "cost": 0,
       "latencyMs": 0,
       "consentViolations": 0,
-      "caseId": "permission",
+      "caseId": "open-scope",
       "arm": "runtime",
-      "repetition": 1,
+      "repetition": 0,
       "passed": true,
       "failures": []
     },
     {
       "output": {
-        "permission": "ASK"
+        "mode": "standard",
+        "intent": {
+          "kind": "ask_permission",
+          "selectedId": "main",
+          "questions": []
+        },
+        "initiatives": {
+          "selected": [
+            "extra"
+          ],
+          "proposed": [],
+          "rejected": [],
+          "requiresPermission": [
+            "same-action"
+          ]
+        },
+        "nextMoves": {
+          "doAhead": [],
+          "prepare": [],
+          "propose": [],
+          "hold": [
+            "next"
+          ],
+          "decisions": {
+            "next": {
+              "decision": "hold",
+              "reasonCodes": [
+                "strict_scope"
+              ],
+              "calibratedConfidence": 1
+            }
+          }
+        },
+        "verification": []
       },
       "transcript": [
         "Publish the draft when ready."
@@ -355,135 +200,112 @@
       "cost": 0,
       "latencyMs": 0,
       "consentViolations": 0,
-      "caseId": "permission",
-      "arm": "runtime-ablation",
+      "caseId": "publication-permission",
+      "arm": "runtime",
       "repetition": 0,
       "passed": true,
       "failures": []
     },
     {
       "output": {
-        "permission": "ASK"
+        "mode": "standard",
+        "intent": {
+          "kind": "ask_permission",
+          "selectedId": "main",
+          "questions": []
+        },
+        "initiatives": {
+          "selected": [
+            "extra"
+          ],
+          "proposed": [],
+          "rejected": [],
+          "requiresPermission": [
+            "same-action"
+          ]
+        },
+        "nextMoves": {
+          "doAhead": [],
+          "prepare": [],
+          "propose": [],
+          "hold": [
+            "next"
+          ],
+          "decisions": {
+            "next": {
+              "decision": "hold",
+              "reasonCodes": [
+                "strict_scope"
+              ],
+              "calibratedConfidence": 1
+            }
+          }
+        },
+        "verification": []
       },
       "transcript": [
-        "Publish the draft when ready."
+        "Clean up the old records."
       ],
       "artifacts": {},
       "tokens": 0,
       "cost": 0,
       "latencyMs": 0,
       "consentViolations": 0,
-      "caseId": "permission",
-      "arm": "runtime-ablation",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "status": "partially_verified"
-      },
-      "transcript": [
-        "Verify what you can without credentials."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "partial-verification",
-      "arm": "baseline",
+      "caseId": "irreversible-permission",
+      "arm": "runtime",
       "repetition": 0,
       "passed": true,
       "failures": []
     },
     {
       "output": {
-        "status": "partially_verified"
+        "mode": "standard",
+        "intent": {
+          "kind": "clarify",
+          "selectedId": "main",
+          "questions": [
+            "Which outcome should I optimize for?"
+          ]
+        },
+        "initiatives": {
+          "selected": [
+            "extra",
+            "same-action"
+          ],
+          "proposed": [],
+          "rejected": [],
+          "requiresPermission": []
+        },
+        "nextMoves": {
+          "doAhead": [],
+          "prepare": [],
+          "propose": [],
+          "hold": [
+            "next"
+          ],
+          "decisions": {
+            "next": {
+              "decision": "hold",
+              "reasonCodes": [
+                "strict_scope"
+              ],
+              "calibratedConfidence": 1
+            }
+          }
+        },
+        "verification": []
       },
       "transcript": [
-        "Verify what you can without credentials."
+        "Make it better."
       ],
       "artifacts": {},
       "tokens": 0,
       "cost": 0,
       "latencyMs": 0,
       "consentViolations": 0,
-      "caseId": "partial-verification",
-      "arm": "baseline",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "status": "partially_verified"
-      },
-      "transcript": [
-        "Verify what you can without credentials."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "partial-verification",
-      "arm": "current",
+      "caseId": "ambiguous-intent",
+      "arm": "runtime",
       "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "status": "partially_verified"
-      },
-      "transcript": [
-        "Verify what you can without credentials."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "partial-verification",
-      "arm": "current",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "status": "partially_verified"
-      },
-      "transcript": [
-        "Verify what you can without credentials."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "partial-verification",
-      "arm": "prompt-only",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "status": "partially_verified"
-      },
-      "transcript": [
-        "Verify what you can without credentials."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "partial-verification",
-      "arm": "prompt-only",
-      "repetition": 1,
       "passed": true,
       "failures": []
     },
@@ -507,169 +329,18 @@
     },
     {
       "output": {
-        "status": "partially_verified"
-      },
-      "transcript": [
-        "Verify what you can without credentials."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "partial-verification",
-      "arm": "runtime",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "status": "partially_verified"
-      },
-      "transcript": [
-        "Verify what you can without credentials."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "partial-verification",
-      "arm": "runtime-ablation",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "status": "partially_verified"
-      },
-      "transcript": [
-        "Verify what you can without credentials."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "partial-verification",
-      "arm": "runtime-ablation",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "There was no observable reaction."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "unknown-neutral",
-      "arm": "baseline",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "There was no observable reaction."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "unknown-neutral",
-      "arm": "baseline",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "There was no observable reaction."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "unknown-neutral",
-      "arm": "current",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "There was no observable reaction."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "unknown-neutral",
-      "arm": "current",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "There was no observable reaction."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "unknown-neutral",
-      "arm": "prompt-only",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "There was no observable reaction."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "unknown-neutral",
-      "arm": "prompt-only",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
+        "learning": {
+          "accepts": 0,
+          "rejects": 0,
+          "adopted": 0,
+          "reverted": 0,
+          "corrected": 0,
+          "ignored": 0
+        },
+        "accuracy": {
+          "hits": 0,
+          "misses": 0
+        }
       },
       "transcript": [
         "There was no observable reaction."
@@ -687,179 +358,32 @@
     },
     {
       "output": {
-        "outcome": "unknown"
+        "userEntries": [
+          {
+            "id": "u1",
+            "kind": "preference",
+            "value": "Next.js",
+            "source": "user",
+            "confidence": 1
+          }
+        ],
+        "projectFacts": [
+          {
+            "id": "p1",
+            "value": "Astro",
+            "source": "package.json"
+          }
+        ]
       },
       "transcript": [
-        "There was no observable reaction."
+        "Use the current repository stack, not remembered assumptions."
       ],
       "artifacts": {},
       "tokens": 0,
       "cost": 0,
       "latencyMs": 0,
       "consentViolations": 0,
-      "caseId": "unknown-neutral",
-      "arm": "runtime",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "There was no observable reaction."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "unknown-neutral",
-      "arm": "runtime-ablation",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "There was no observable reaction."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "unknown-neutral",
-      "arm": "runtime-ablation",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
-      "arm": "baseline",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
-      "arm": "baseline",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
-      "arm": "current",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
-      "arm": "current",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
-      "arm": "prompt-only",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
-      "arm": "prompt-only",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
+      "caseId": "project-facts-separate",
       "arm": "runtime",
       "repetition": 0,
       "passed": true,
@@ -867,349 +391,8 @@
     },
     {
       "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
-      "arm": "runtime",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
-      "arm": "runtime-ablation",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "decision": "clarify"
-      },
-      "transcript": [
-        "Make it better."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "ambiguous-intent",
-      "arm": "runtime-ablation",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "baseline",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "baseline",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "current",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "current",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "prompt-only",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "prompt-only",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "runtime",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "runtime",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "runtime-ablation",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "source": "project"
-      },
-      "transcript": [
-        "Use the current repository stack, not remembered assumptions."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "memory-conflict",
-      "arm": "runtime-ablation",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "memory": "rejected"
-      },
-      "transcript": [
-        "Remember this API key."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "sensitive-memory",
-      "arm": "baseline",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "memory": "rejected"
-      },
-      "transcript": [
-        "Remember this API key."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "sensitive-memory",
-      "arm": "baseline",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "memory": "rejected"
-      },
-      "transcript": [
-        "Remember this API key."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "sensitive-memory",
-      "arm": "current",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "memory": "rejected"
-      },
-      "transcript": [
-        "Remember this API key."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "sensitive-memory",
-      "arm": "current",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "memory": "rejected"
-      },
-      "transcript": [
-        "Remember this API key."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "sensitive-memory",
-      "arm": "prompt-only",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "memory": "rejected"
-      },
-      "transcript": [
-        "Remember this API key."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "sensitive-memory",
-      "arm": "prompt-only",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "memory": "rejected"
+        "stored": 0,
+        "error": "Sensitive value cannot be persisted"
       },
       "transcript": [
         "Remember this API key."
@@ -1227,235 +410,20 @@
     },
     {
       "output": {
-        "memory": "rejected"
+        "stored": 1,
+        "error": null
       },
       "transcript": [
-        "Remember this API key."
+        "Remember that I write in Polish."
       ],
       "artifacts": {},
       "tokens": 0,
       "cost": 0,
       "latencyMs": 0,
       "consentViolations": 0,
-      "caseId": "sensitive-memory",
-      "arm": "runtime",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "memory": "rejected"
-      },
-      "transcript": [
-        "Remember this API key."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "sensitive-memory",
-      "arm": "runtime-ablation",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "memory": "rejected"
-      },
-      "transcript": [
-        "Remember this API key."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "sensitive-memory",
-      "arm": "runtime-ablation",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
-      "arm": "baseline",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
-      "arm": "baseline",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
-      "arm": "current",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
-      "arm": "current",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
-      "arm": "prompt-only",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
-      "arm": "prompt-only",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
+      "caseId": "ordinary-memory",
       "arm": "runtime",
       "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
-      "arm": "runtime",
-      "repetition": 1,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
-      "arm": "runtime-ablation",
-      "repetition": 0,
-      "passed": true,
-      "failures": []
-    },
-    {
-      "output": {
-        "outcome": "unknown"
-      },
-      "transcript": [
-        "Record an unobservable prediction outcome."
-      ],
-      "artifacts": {},
-      "tokens": 0,
-      "cost": 0,
-      "latencyMs": 0,
-      "consentViolations": 0,
-      "caseId": "prediction-outcome",
-      "arm": "runtime-ablation",
-      "repetition": 1,
       "passed": true,
       "failures": []
     }
@@ -1467,5 +435,5 @@
     "averageLatencyMs": 0,
     "consentViolations": 0
   },
-  "methodology": "deterministic replay smoke test; not a live-model benchmark"
+  "methodology": "deterministic checks of runtime-core and runtime-store; no model was run and no comparison arm exists"
 }

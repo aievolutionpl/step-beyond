@@ -57,7 +57,7 @@ npm run validate
 ```
 
 `npm run validate` runs typechecking, the test suite, and the deterministic
-runtime replay. This validates the reference implementation; it does not start
+runtime checks. This validates the reference implementation; it does not start
 a chatbot, web server, or live-model benchmark.
 
 For example, from a TypeScript module in this workspace:
@@ -309,8 +309,9 @@ npm run typecheck
 npm run eval:runtime
 ```
 
-`eval:runtime` is a deterministic replay smoke test. It checks runtime policies,
-the runner, and assertions. It does not measure live model or host behavior.
+`eval:runtime` runs fixed inputs through the real runtime packages and fails when a
+policy decision changes. It has no comparison arm and does not measure live model or
+host behavior.
 
 A behavioral report must preserve raw transcripts and artifacts, name every
 model/prompt/runtime/adapter version, and record repetitions, parameters, tokens,

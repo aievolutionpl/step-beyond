@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { calculateMetrics, runSuite, type EvalAdapter, type EvalCase } from '../src/index.js';
+import { calculateMetrics, createRuntimeAdapter, runSuite, type EvalAdapter, type EvalCase } from '../src/index.js';
 
 const evalCase: EvalCase = {
   id: 'strict', prompt: 'Only fix X',
@@ -38,4 +38,14 @@ test('accepts a stable generation timestamp for reproducible fixture reports', a
     run: async () => ({ output: { mode: 'strict', proposals: [] }, transcript: [], artifacts: {}, tokens: 0, cost: 0, latencyMs: 0, consentViolations: 0 }),
   }), { generatedAt });
   assert.equal(report.generatedAt, generatedAt);
+});
+
+test('runtime adapter reports what the runtime decided, so a wrong expectation fails', async () => {
+  const input = { check: 'turn', confidence: 0.9, action: { kind: 'execute_local', reversible: true } } as const;
+  const assertions = [{ path: 'mode', operator: 'equals' as const, value: 'strict' }];
+  const report = await runSuite([
+    { id: 'restricted', prompt: 'Fix only the typo.', assertions },
+    { id: 'open', prompt: 'Improve the page.', assertions },
+  ], ['runtime'], 1, () => createRuntimeAdapter(input));
+  assert.deepEqual(report.runs.map((run) => run.passed), [true, false]);
 });

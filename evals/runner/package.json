@@ -2,5 +2,9 @@
   "name": "@step-beyond/eval-runner",
   "version": "4.0.0-alpha.3",
   "type": "module",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "@step-beyond/runtime-core": "4.0.0-alpha.3",
+    "@step-beyond/runtime-store": "4.0.0-alpha.3"
+  }
 }

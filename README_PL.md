@@ -48,7 +48,7 @@ npm ci
 npm run validate
 ```
 
-`npm run validate` uruchamia typecheck, testy i deterministyczny replay runtime.
+`npm run validate` uruchamia typecheck, testy i deterministyczne sprawdzenie runtime.
 
 ```ts
 import {
@@ -281,8 +281,9 @@ npm run typecheck
 npm run eval:runtime
 ```
 
-`eval:runtime` jest deterministycznym smoke testem replay. Sprawdza polityki,
-runner i asercje. Nie mierzy zachowania żywego modelu ani hosta.
+`eval:runtime` przepuszcza stałe dane wejściowe przez prawdziwe pakiety runtime
+i kończy się błędem, gdy decyzja polityki się zmieni. Nie ma wariantu porównawczego
+i nie mierzy zachowania żywego modelu ani hosta.
 
 Raport behawioralny musi zachować surowe transkrypty i artefakty, podać wersje
 modelu, promptu, runtime i adaptera oraz zapisać powtórzenia, parametry, tokeny,
