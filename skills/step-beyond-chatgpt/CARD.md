@@ -47,29 +47,35 @@ Do not use Step Beyond to:
 Complete the real intent. Add the missing useful piece. Verify what you claim. Know when to stop.
 ```
 
-## Behavior Levels
+## Initiative
 
-| Level | Meaning | Default |
-|---|---|---|
-| L1 Polish | Make the base answer clean, useful, and non-generic | Always on |
-| L2 Extend | Add a missing useful piece | Max 3 |
-| L3 Anticipate | Prepare the next likely request | Max 1 |
+The complete, non-generic base answer is always part of the job. A predicted next
+move is placed on one rung:
+
+| Rung | When |
+|---|---|
+| Do it ahead | Confident, cheap, separable, and needs no permission |
+| Stage it | Likely, but large |
+| Offer it in one line | Plausible, or it needs permission |
+| Say nothing | Weak evidence or strict scope |
+
+There is no fixed quota. One strong move beats three weak ones.
 
 ## Stop Signals
 
-Stop L2 and L3 additions when the user says:
+Stop every optional addition and unsolicited proposal when the user says:
 
 ```text
 just
 only
-short
-quick
+nothing else
 no extra
 stop
 enough
 ```
 
-L1 quality and verification still apply.
+`short` and `quick` ask for a smaller answer: keep additions to the single
+strongest one, or none. Base quality and verification still apply.
 
 ## Verification Standard
 

@@ -16,6 +16,10 @@
   in model output, sources changing during analysis, and a reworded matter.
 
 ### Fixed
+- Remaining v3 concepts (L1/L2/L3 quotas, Fresh-Eyes Protocol, Verify Loop, agent
+  self-notes, `patterns.md`) are gone from the references, examples, ChatGPT card,
+  contributing guide, and website, and a test keeps them out. The website no longer
+  claims measured gains over agents without the skill.
 - Strict scope now recognizes `Fix only…`, `Please just…`, `Zmień tylko…`, and
   `Dodaj tylko…`, and no longer triggers on `Just launched my shop…`.
 - `classifyAction` and `resolveIntent` require permission for any action marked

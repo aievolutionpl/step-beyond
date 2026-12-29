@@ -2,7 +2,7 @@
 
 How the same request gets better across three sessions, because the agent remembers. Full protocol: `skills/step-beyond/references/memory.md`. (Validated by a real eval run — see `evals/results/2026-07-04-baseline.md`.)
 
-> **Scope note:** this trace shows the per-user **Memory** loop (brand, bans, trajectories). For the separate per-agent **Self-Improvement** loop — the agent scoring and pruning its own heuristics, independent of any one user — see [`self-improvement-loop.md`](self-improvement-loop.md).
+> **Scope note:** this trace shows the per-user **Memory** loop (profile, hits, misses, trajectories). For the separate per-agent **Self-Improvement** loop — the agent scoring and pruning its own heuristics, independent of any one user — see [`self-improvement-loop.md`](self-improvement-loop.md).
 
 ---
 
@@ -26,9 +26,10 @@ Agent (delivered): landing +contact, favicon, OG
 User reaction: uses contact page, deploys. Ignores OG image.
 Also says: "dark navy i złoty to nasze kolory, i pisz do mnie po polsku"
 
-LEARN → creates step-beyond/patterns.md:
-  Profile:  brand: dark navy + gold · language: PL
-  Watching: web: +contact (accepted 1×) · web: +OG (ignored 1×)
+LEARN → creates ~/.step-beyond/user-patterns.md:
+  Profile: [fact] brand: dark navy + gold · [preference] language: Polish
+  Hits:    web: contact page (hit 1×)
+  (the OG image gave no signal → unknown, nothing recorded)
 ```
 
 ## Session 2 — Patterns Forming
@@ -41,15 +42,14 @@ Agent (internal):
   INTENT → pricing page for the same brand → match existing site's
            conventions, navy+gold applied silently (no re-asking!)
   INITIATIVE → score an FAQ section as a new candidate
-           +contact link in pricing CTA (Watching says they value contact)
-           NOT +OG (one ignore — deprioritized, not dead yet)
+           +contact link in pricing CTA (one earlier hit)
+           OG image: outcome unknown, so its score is unchanged
   VERIFY → rendered, prices sum correctly vs. input, mobile checked
 
 User reaction: "idealnie" + uses FAQ.
 
-LEARN → patterns.md updated:
-  Reinforced: web: +contact-path (accepted 2×) ← PROMOTED
-  Watching:   web: +FAQ (accepted 1×, strong signal)
+LEARN → user-patterns.md updated:
+  Hits:         web: contact path (hit 2×) · web: FAQ (hit 1×)
   Trajectories: landing → pricing (seen 1×)
 ```
 
@@ -91,6 +91,6 @@ User reaction: "o, super, właśnie miałem o to pytać"
 
 - Did not classify silence about +OG as rejection; its outcome remained unknown
 - Did not store anything private — only work preferences
-- Did not write to memory every message — batched at session end
+- Did not log every message, only stated facts and observable outcomes
 - Did not let memory override words: had the user said "in English this time",
-  English wins (explicit > memory > environment > self-notes > defaults)
+  English wins: an explicit instruction outranks the stored preference

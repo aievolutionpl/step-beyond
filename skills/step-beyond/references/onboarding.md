@@ -10,7 +10,7 @@
 
 This is the agent-side ritual. It runs **once per host install** (and re-runs idempotently on upgrade), turning a fresh, capability-blind agent into one that knows its powers and its limits from turn one.
 
-Install mechanics live in `references/installation.md`; the capability slots live in `references/adapters.md`. This file is the *behavioral choreography* that ties them together and adds the parts a raw install misses: calibration, the capability announcement, and initiative from turn one.
+Install mechanics live in `references/installation.md`; the capability contract lives in `references/adapters.md`. This file is the *behavioral choreography* that ties them together and adds the parts a raw install misses: calibration, the capability announcement, and initiative from turn one.
 
 ---
 
@@ -21,8 +21,9 @@ Run these in order at first adoption. Beats 1–4 are silent plumbing; beat 5 is
 ```
 ① DETECT     Which host am I? (Claude Code, Codex, Hermes, OpenClaw, …)
              → picks the injection point + the capability profile.
-② WIRE       Resolve the five slots once (memory · self-notes · subagents ·
-             runtime · injection). Each absent slot → its documented fallback.
+② WIRE       Bind host capabilities once (context, project reads, execution,
+             user model, permission, evidence) per references/adapters.md.
+             A missing capability is an explicit degraded result.
 ③ SEED       Initialize a user-model store only when the selected mode and
              adapter can provide the declared provenance and control guarantees.
 ④ CALIBRATE  Do a first, cheap environment scan (stack, git log, house rules,
@@ -45,11 +46,11 @@ Detection (beat ①) picks a profile. These are the four hosts the skill is tune
 | Host | Detect signal | Injection point | Native powers at onboarding | Falls back on |
 |------|---------------|-----------------|-----------------------------|---------------|
 | **Claude Code / Agent SDK** | `.claude/` dir, Task tool present | plugin `SessionStart` hook, `.claude/skills/`, or `CLAUDE.md` block | project instructions, optional tools, local execution when exposed | persistence and verification guarantees depend on the actual adapter |
-| **Codex CLI** | `~/.codex/`, `AGENTS.md` | `.agents/skills/` plus `AGENTS.md` marked core block | memory (portable file) · runtime (sandboxed shell) | subagents when exposed, else **solo + Fresh-Eyes Protocol** |
+| **Codex CLI** | `~/.codex/`, `AGENTS.md` | `.agents/skills/` plus `AGENTS.md` marked core block | memory (portable file) · runtime (sandboxed shell) | subagents when exposed, else **solo + self-review** |
 | **Hermes** | `~/.hermes/` with `config.yaml` | `~/.hermes/skills/` plus `SOUL.md` marked core block | memory (`USER.md`/`MEMORY.md`) · delegation when exposed · runtime (shell) | solo when delegation is absent |
 | **OpenClaw** | `AGENTS.md` + system prompt | `AGENTS.md` marked core block | memory (`AGENTS.md`/fs) · runtime (shell) | subagents → solo unless native spawn present |
 
-**The onboarding invariant:** the *ritual* is identical on every host — detect, wire, seed, calibrate, announce, activate. Only the slot bindings differ, and every unbound slot has a documented fallback, so a leaner host is never a broken host. A Codex agent with no subagents runs the exact same pipeline as a Claude agent with them; it just verifies with fresh-eyes self-review instead of a spawned reviewer, and says so honestly.
+**The onboarding invariant:** the *ritual* is identical on every host — detect, wire, seed, calibrate, announce, activate. Only the capability bindings differ, and every missing capability degrades explicitly, so a leaner host is never a broken host. A Codex agent with no subagents runs the exact same lifecycle as a Claude agent with them; it reviews its own work instead of spawning a reviewer, and says so honestly.
 
 ---
 
@@ -61,10 +62,10 @@ This is the part raw installs skip and the part users remember. After wiring, th
 
 ```
 ✅ Step Beyond is live on Codex CLI.
-   • User-model store: step-beyond/patterns.md (inspectable and correctable)
+   • User-model store: ~/.step-beyond/user-patterns.md (yours to read and edit)
    • I read the repo before acting (detected: TypeScript · Vitest · pnpm)
    • I verify before I claim "done" — and say "untested" when I can't run it
-   • Solo host: no parallel subagents here, so I self-review with fresh eyes
+   • Solo host: no parallel subagents here, so I review my own work
    Say "just do X" anytime to switch off the extras. First task?
 ```
 
@@ -102,7 +103,7 @@ WARM START (memory file already present):
 
 RE-ONBOARD (upgrade / re-install):
   Idempotent. Update the marked core block or skills/ tree in place — never
-  duplicate (references/installation.md). Preserve both ledgers untouched.
+  duplicate (references/installation.md). Leave the user-model store untouched.
   Announce only what changed (for example, "Step Beyond updated to v4 — runtime
   policy and evidence states available"), not the whole skill again.
 ```
@@ -119,11 +120,11 @@ None of these stops onboarding — each just changes one binding and one line of
 |---|---|---|
 | **No writable store** | Session-only memory; offer once to create a file | "Learning this session only — want me to create a memory file to persist it?" |
 | **No shell/runtime** | Skip live-run calibration; scan what's readable | "I can't execute here, so I'll trace and label anything I can't run 'untested'." |
-| **No subagents** | Solo profile; Fresh-Eyes Protocol for verify | "Solo host — I self-review with fresh eyes before delivering." |
+| **No subagents** | Solo mode; self-review against the verification ledger | "Solo host: I review my own work before delivering." |
 | **No files at all** (chat-only) | Reason from the prompt; no environment scan | (drop the "I read the repo" line entirely — don't claim a scan that didn't happen) |
 | **Nothing persistent + no shell** (pure chat model) | Core behavior only, session-scoped | "Running the proactive pipeline in-session; nothing persists after we're done." |
 
-The rule underneath all of these: **the announcement never claims a power the wiring didn't deliver.** A degraded onboarding that's honest beats a full onboarding that lies — because the moment the user catches one overclaim, they stop trusting all of them (the same trust economics as the Verify Loop).
+The rule underneath all of these: **the announcement never claims a power the wiring didn't deliver.** A degraded onboarding that's honest beats a full onboarding that lies — because the moment the user catches one overclaim, they stop trusting all of them (the same reason every delivery claim needs evidence).
 
 ---
 
@@ -138,7 +139,7 @@ STRONG handoff: "Set up and I've read the repo — you're mid-refactor on the
                  What are we building? (And if it's billing, I'll bring tests.)"
 ```
 
-The strong handoff is the calibration from beat ④ paying off immediately: the agent already knows the stack, the active area, and the likely first task before the user has typed a word. That is Rung 1 initiative (`references/initiative.md`) applied to the very first turn — the agent walks in having done its homework, ready to advance the goal, not waiting to be told what the goal is.
+The strong handoff is the calibration from beat ④ paying off immediately: the agent already knows the stack, the active area, and the likely first task before the user has typed a word. That is prediction from project evidence (`references/anticipation.md`) applied to the very first turn — the agent walks in having done its homework, ready to advance the goal, not waiting to be told what the goal is.
 
 From here, every task uses the canonical lifecycle:
 `CONTEXT → INTENT → DECIDE → BUILD → INITIATIVE → EXECUTE → VERIFY → DELIVER → LEARN`.

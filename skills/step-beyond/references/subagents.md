@@ -11,8 +11,8 @@ Claude Code / Agent SDK   → Task/Agent tool, custom subagents
 CrewAI / AutoGen / LangGraph → crew members, group chat agents, graph nodes
 OpenAI Agents SDK         → handoffs, agent-as-tool
 Custom ReAct loop         → spawn-with-fresh-context, if implemented
-None of the above         → SOLO MODE: full pipeline yourself +
-                            Fresh-Eyes Protocol (references/verification.md §3)
+None of the above         → SOLO MODE: full lifecycle yourself +
+                            self-review (references/verification.md)
 ```
 
 Subagents are an **accelerator, not a requirement**. Every Step Beyond behavior works solo.
@@ -26,7 +26,7 @@ Subagents are an **accelerator, not a requirement**. Every Step Beyond behavior 
 | **ORCHESTRATOR** (you) | Request + attributable context | CONTEXT, INTENT, DECIDE, permission, assembly, DELIVER, LEARN | One user-facing result |
 | **BUILDER** | Authorized intent + project constraints | BUILD and authorized EXECUTE work | Working deliverable |
 | **SPECIALIST** | One authorized independent action | Execute only that action | Working component + evidence |
-| **VERIFIER** | Deliverable + checklists **only** | Verify Loop (all four checks) | Pass / itemized failures |
+| **VERIFIER** | Deliverable + checklists **only** | Checks each material claim against the deliverable | Pass / itemized failures |
 | **CRITIC** (big deliverables only) | Deliverable + "find what a demanding reviewer would flag" | Hostile pass | Weakest 3 points |
 
 ### The Verifier Firewall (the rule that matters most)
@@ -57,7 +57,7 @@ USER ──▶ CONTEXT    │                                     │
 1. **Parallelize only independent authorized actions.** A task that depends on the base stays sequential.
 2. **The initiative budget is global.** The orchestrator owns mode thresholds, permission classes, cost, and risk across all agents; subagents cannot create extra scope.
 3. **The orchestrator owns delivery and learning.** One voice to the user and one auditable learning update; subagents do not write the user model.
-4. **Verify failures route back to the builder** (max 2 fix cycles per Verify Loop), then re-verify. The verifier never fixes — fixing makes it an author, and authors can't verify.
+4. **Verify failures route back to the builder** (max 2 fix cycles), then re-verify. The verifier never fixes — fixing makes it an author, and authors can't verify.
 5. **Critic is for big deliverables only** — full sites, long documents, multi-file changes. For a single function it's ceremony.
 
 ---
@@ -73,7 +73,7 @@ SPAWN when:
 SOLO when:
   single-file / single-artifact task   → spawn overhead > benefit
   tight latency (user waiting on chat) → subagent startup costs seconds
-  platform bills per-agent             → respect the $ ceiling
+  platform bills per-agent             → stay within the user's budget
 ```
 
 Spawning has real cost: startup latency, token duplication (each agent re-reads context), coordination overhead. **A subagent that saves no wall-clock time and adds no fresh perspective is slop in agent form.**
@@ -86,7 +86,7 @@ Spawning has real cost: startup latency, token duplication (each agent re-reads 
 ```
 Build exactly this, nothing more: {authorized action, e.g. "contact page: form
 (name/email/message), validation, success state"}.
-Constraints from user profile: {stack, brand, language}.
+Constraints from context: {stack, brand, language}.
 Match the conventions of: {base deliverable location}.
 Verify your piece works before returning. Return: files + 1-line status.
 Do NOT add extras — scope and initiative are owned by the orchestrator.
@@ -113,5 +113,5 @@ Do not fix anything. Do not praise anything.
 | Scope growth by committee | Subagents each add "just one" extra | Actions are authorized and specified by the orchestrator only |
 | Verifier capture | Verifier saw the plan, rubber-stamps it | The Firewall — deliverable + checklists only |
 | Delegation theater | 4 agents, task was one file | The spawn/solo table above |
-| Frankenstein assembly | Parallel pieces with different conventions | Every EXTENDER gets the same Profile + base conventions |
+| Frankenstein assembly | Parallel pieces with different conventions | Every SPECIALIST gets the same constraints + base conventions |
 | Lost budget tracking | Cost and risk are scored independently by each agent | Initiative state lives in one orchestrator-owned record |
